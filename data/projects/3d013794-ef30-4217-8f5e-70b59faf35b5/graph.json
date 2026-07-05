@@ -1,0 +1,445 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "manifest": {
+      "name": "Sock Shop",
+      "languages": [
+        "SQL"
+      ],
+      "frameworks": [
+        "Spring",
+        "Gin"
+      ],
+      "services": [
+        "Catalogue Service",
+        "Carts Service",
+        "Orders Service",
+        "Payment Service",
+        "Shipping Service",
+        "User Service"
+      ],
+      "apis": [
+        "/catalogue",
+        "/catalogue/{id}",
+        "/cart",
+        "/orders",
+        "/login"
+      ],
+      "databases": [
+        "sock",
+        "tag",
+        "sock_tag",
+        "MySQL",
+        "MongoDB"
+      ],
+      "queues": [
+        "RabbitMQ"
+      ],
+      "deployment_files": [],
+      "detected_type": "microservices"
+    }
+  },
+  "nodes": [
+    {
+      "type": "service",
+      "label": "Catalogue Service",
+      "description": "",
+      "tags": [],
+      "okf_slug": "services/catalogue-service",
+      "criticality": "medium",
+      "id": "svc-catalogue-service"
+    },
+    {
+      "type": "service",
+      "label": "Carts Service",
+      "description": "",
+      "tags": [],
+      "okf_slug": "services/carts-service",
+      "criticality": "medium",
+      "id": "svc-carts-service"
+    },
+    {
+      "type": "service",
+      "label": "Orders Service",
+      "description": "",
+      "tags": [],
+      "okf_slug": "services/orders-service",
+      "criticality": "medium",
+      "id": "svc-orders-service"
+    },
+    {
+      "type": "service",
+      "label": "Payment Service",
+      "description": "",
+      "tags": [],
+      "okf_slug": "services/payment-service",
+      "criticality": "medium",
+      "id": "svc-payment-service"
+    },
+    {
+      "type": "service",
+      "label": "Shipping Service",
+      "description": "",
+      "tags": [],
+      "okf_slug": "services/shipping-service",
+      "criticality": "medium",
+      "id": "svc-shipping-service"
+    },
+    {
+      "type": "service",
+      "label": "User Service",
+      "description": "",
+      "tags": [],
+      "okf_slug": "services/user-service",
+      "criticality": "medium",
+      "id": "svc-user-service"
+    },
+    {
+      "type": "database",
+      "label": "sock",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "db-sock"
+    },
+    {
+      "type": "database",
+      "label": "tag",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "db-tag"
+    },
+    {
+      "type": "database",
+      "label": "sock_tag",
+      "description": "",
+      "tags": [],
+      "okf_slug": "database/sock-tag",
+      "criticality": "medium",
+      "id": "db-sock-tag"
+    },
+    {
+      "type": "database",
+      "label": "MySQL",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "db-mysql"
+    },
+    {
+      "type": "database",
+      "label": "MongoDB",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "db-mongodb"
+    },
+    {
+      "type": "api",
+      "label": "/catalogue",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "api-catalogue"
+    },
+    {
+      "type": "api",
+      "label": "/catalogue/{id}",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "api-catalogue-id"
+    },
+    {
+      "type": "api",
+      "label": "/cart",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "api-cart"
+    },
+    {
+      "type": "api",
+      "label": "/orders",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "api-orders"
+    },
+    {
+      "type": "api",
+      "label": "/login",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "api-login"
+    },
+    {
+      "type": "queue",
+      "label": "RabbitMQ",
+      "description": "",
+      "tags": [],
+      "okf_slug": "",
+      "criticality": "medium",
+      "id": "queue-rabbitmq"
+    }
+  ],
+  "links": [
+    {
+      "relationship": "CALLS",
+      "source": "svc-catalogue-service",
+      "target": "svc-carts-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-catalogue-service",
+      "target": "svc-orders-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-catalogue-service",
+      "target": "svc-payment-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-catalogue-service",
+      "target": "svc-shipping-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-catalogue-service",
+      "target": "svc-user-service"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-catalogue-service",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-catalogue-service",
+      "target": "db-mysql"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-catalogue-service",
+      "target": "db-mongodb"
+    },
+    {
+      "relationship": "PUBLISHES_TO",
+      "source": "svc-catalogue-service",
+      "target": "queue-rabbitmq"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-catalogue-service",
+      "target": "db-tag"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-catalogue-service",
+      "target": "db-sock-tag"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-carts-service",
+      "target": "svc-orders-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-carts-service",
+      "target": "svc-payment-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-carts-service",
+      "target": "svc-shipping-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-carts-service",
+      "target": "svc-user-service"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-carts-service",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-carts-service",
+      "target": "db-mysql"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-carts-service",
+      "target": "db-mongodb"
+    },
+    {
+      "relationship": "PUBLISHES_TO",
+      "source": "svc-carts-service",
+      "target": "queue-rabbitmq"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-orders-service",
+      "target": "svc-payment-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-orders-service",
+      "target": "svc-shipping-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-orders-service",
+      "target": "svc-user-service"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-orders-service",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-orders-service",
+      "target": "db-mysql"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-orders-service",
+      "target": "db-mongodb"
+    },
+    {
+      "relationship": "PUBLISHES_TO",
+      "source": "svc-orders-service",
+      "target": "queue-rabbitmq"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-orders-service",
+      "target": "db-tag"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-orders-service",
+      "target": "db-sock-tag"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-payment-service",
+      "target": "svc-shipping-service"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-payment-service",
+      "target": "svc-user-service"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-payment-service",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-payment-service",
+      "target": "db-mysql"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-payment-service",
+      "target": "db-mongodb"
+    },
+    {
+      "relationship": "PUBLISHES_TO",
+      "source": "svc-payment-service",
+      "target": "queue-rabbitmq"
+    },
+    {
+      "relationship": "CALLS",
+      "source": "svc-shipping-service",
+      "target": "svc-user-service"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-shipping-service",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-shipping-service",
+      "target": "db-mysql"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-shipping-service",
+      "target": "db-mongodb"
+    },
+    {
+      "relationship": "PUBLISHES_TO",
+      "source": "svc-shipping-service",
+      "target": "queue-rabbitmq"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-user-service",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-user-service",
+      "target": "db-mysql"
+    },
+    {
+      "relationship": "READS_FROM",
+      "source": "svc-user-service",
+      "target": "db-mongodb"
+    },
+    {
+      "relationship": "PUBLISHES_TO",
+      "source": "svc-user-service",
+      "target": "queue-rabbitmq"
+    },
+    {
+      "relationship": "USES",
+      "source": "api-catalogue",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "USES",
+      "source": "api-catalogue",
+      "target": "db-tag"
+    },
+    {
+      "relationship": "USES",
+      "source": "api-catalogue-id",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "USES",
+      "source": "api-cart",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "USES",
+      "source": "api-orders",
+      "target": "db-sock"
+    },
+    {
+      "relationship": "USES",
+      "source": "api-login",
+      "target": "db-sock"
+    }
+  ]
+}

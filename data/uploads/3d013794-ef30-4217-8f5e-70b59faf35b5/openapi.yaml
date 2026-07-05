@@ -1,0 +1,75 @@
+openapi: 3.0.0
+info:
+  title: Sock Shop API
+  version: "1.0"
+  description: Public HTTP API exposed by the Sock Shop front-end gateway.
+paths:
+  /catalogue:
+    get:
+      summary: List socks
+      description: Return a paginated list of socks, optionally filtered by tags.
+      parameters:
+        - name: tags
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+  /catalogue/{id}:
+    get:
+      summary: Get sock details
+      description: Return the details and price of a single sock by identifier.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /cart:
+    get:
+      summary: Get cart
+      description: Return the current customer's cart contents.
+    post:
+      summary: Add to cart
+      description: Add an item to the current customer's cart.
+  /orders:
+    get:
+      summary: List orders
+      description: Return the authenticated customer's order history.
+    post:
+      summary: Create order
+      description: Place a new order from the customer's cart.
+  /login:
+    get:
+      summary: Log in
+      description: Authenticate a customer and start a session.
+components:
+  schemas:
+    Sock:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        count:
+          type: integer
+        tag:
+          type: array
+          items:
+            type: string
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        customerId:
+          type: string
+        total:
+          type: number
+        status:
+          type: string
